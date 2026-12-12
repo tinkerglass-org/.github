@@ -1,0 +1,73 @@
+# Syncs a repository's labels to labels.yml in this repository plus the repository's own
+# .github/labels.yml, if it has one. Labels in neither file are deleted.
+#
+# A repository calls it from .github/workflows/labels.yml:
+#
+#   name: Labels
+#   on:
+#     push:
+#       branches: [main]
+#       paths: [.github/labels.yml]
+#     schedule:
+#       - cron: "0 4 * * *"   # picks up changes to the shared labels.yml
+#     workflow_dispatch:
+#       inputs:
+#         dry-run:
+#           type: boolean
+#           default: true
+#   jobs:
+#     labels:
+#       uses: tinkerglass-org/.github/.github/workflows/label-sync.yml@main
+#       with:
+#         dry-run: ${{ inputs.dry-run == true }}
+#       permissions:
+#         contents: read
+#         issues: write
+name: Label sync
+on:
+  workflow_call:
+    inputs:
+      dry-run:
+        description: Only log what would change
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: [labels.yml, .github/workflows/label-sync.yml]
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Only log what would change
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  issues: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/labels.yml
+          sparse-checkout-cone-mode: false
+      # the shared list from a checkout, not raw.githubusercontent.com, which caches for minutes
+      - uses: actions/checkout@v7
+        with:
+          repository: tinkerglass-org/.github
+          path: .shared
+          sparse-checkout: labels.yml
+          sparse-checkout-cone-mode: false
+      - id: files
+        run: |
+          {
+            echo 'list<<EOF'
+            echo .shared/labels.yml
+            if [ -f .github/labels.yml ]; then echo .github/labels.yml; fi
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
+      - uses: EndBug/label-sync@v2
+        with:
+          config-file: ${{ steps.files.outputs.list }}
+          delete-other-labels: true
+          dry-run: ${{ inputs.dry-run == true }}

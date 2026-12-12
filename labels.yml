@@ -1,0 +1,46 @@
+# Labels every tinkerglass-org repository has. A repository adds its own in .github/labels.yml
+# (for example area:* in tinkerglass); labels in neither file are deleted by the sync.
+# aliases rename an existing label in place, so issues and PRs keep it.
+
+- name: type:bug
+  color: d73a4a
+  description: Something is broken
+  aliases: [bug]
+- name: type:feature
+  color: a2eeef
+  description: A new capability
+  aliases: [enhancement]
+- name: type:proposal
+  color: c5def5
+  description: An idea to agree on before a PR
+- name: type:docs
+  color: 0075ca
+  description: Documentation only
+  aliases: [documentation]
+- name: type:chore
+  color: ededed
+  description: Build, CI, refactoring, dependencies
+
+- name: status:needs-info
+  color: fbca04
+  description: Waiting on the reporter
+- name: status:needs-device-test
+  color: f9d0c4
+  description: Ready, needs a test on goggles
+- name: status:blocked
+  color: b60205
+  description: Waits on another issue, PR or upstream
+
+- name: hw:goggles3
+  color: 5319e7
+  description: Specific to the DJI Goggles 3
+- name: hw:goggles-n3
+  color: 5319e7
+  description: Specific to the DJI Goggles N3
+
+- name: good first issue
+  color: 7057ff
+  description: A good start for new contributors
+- name: help wanted
+  color: 008672
+  description: Extra attention is needed

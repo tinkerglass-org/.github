@@ -1,0 +1,58 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: [type:bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: And what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Install from the app
+        2. Open the analog menu
+        3. ...
+  - type: dropdown
+    id: goggles
+    attributes:
+      label: Goggles
+      options:
+        - Goggles 3
+        - Goggles N3
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Goggles firmware
+      placeholder: "01.00.1600"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: tinkerglass version
+      description: Shown in the app's footer.
+  - type: dropdown
+    id: install
+    attributes:
+      label: How it was installed
+      options:
+        - Install (stays after a restart)
+        - Try (RAM only, gone after a restart)
+        - Don't know
+  - type: input
+    id: mod
+    attributes:
+      label: Which mod, if you know
+      placeholder: analog, osd_fonts, ...
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: In the app, use "Download report" and drag the file here. From a checkout, `./tg logs --since=session` works too.

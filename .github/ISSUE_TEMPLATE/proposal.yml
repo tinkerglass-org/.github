@@ -1,0 +1,24 @@
+name: Proposal
+description: Agree on the approach before a large PR or a new mod
+labels: [type:proposal]
+body:
+  - type: markdown
+    attributes:
+      value: For changes bigger than a fix, settle the approach here first, so the PR doesn't have to be redone.
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: Approach
+      description: Which parts change, new files or protocols, what it needs from the goggles.
+    validations:
+      required: true
+  - type: textarea
+    id: questions
+    attributes:
+      label: Open questions
