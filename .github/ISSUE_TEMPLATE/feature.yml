@@ -1,0 +1,23 @@
+name: Feature request
+description: Something you'd like tinkerglass or a mod to do
+labels: [type:feature]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What you want to do
+      description: The situation and what's missing, not only the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How it could work
+  - type: dropdown
+    id: goggles
+    attributes:
+      label: Goggles
+      multiple: true
+      options:
+        - Goggles 3
+        - Goggles N3
