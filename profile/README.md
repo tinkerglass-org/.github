@@ -23,4 +23,4 @@ The PC side of PC Display: your computer's screen on the goggles over USB, with 
 
 ## Community
 
-Join our Discord via this link: https://discord.gg/gV6VNfJ3mJ
+Join our Discord via this link: https://discord.gg/VDQUHDF6An
