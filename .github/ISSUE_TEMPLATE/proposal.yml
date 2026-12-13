@@ -1,6 +1,6 @@
 name: Proposal
 description: Agree on the approach before a large PR or a new mod
-labels: [type:proposal]
+labels: ["type:proposal"]
 body:
   - type: markdown
     attributes:

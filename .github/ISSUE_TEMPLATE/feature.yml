@@ -1,6 +1,6 @@
 name: Feature request
 description: Something you'd like tinkerglass or a mod to do
-labels: [type:feature]
+labels: ["type:feature"]
 body:
   - type: textarea
     id: want

@@ -1,5 +1,6 @@
 # Syncs a repository's labels to labels.yml in this repository plus the repository's own
-# .github/labels.yml, if it has one. Labels in neither file are deleted.
+# .github/labels.yml, if it has one. Existing/custom labels are kept by default unless
+# delete-other-labels: true is passed.
 #
 # A repository calls it from .github/workflows/labels.yml:
 #
@@ -31,6 +32,10 @@ on:
         description: Only log what would change
         type: boolean
         default: false
+      delete-other-labels:
+        description: Delete labels not defined in the shared or repo config
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: [labels.yml, .github/workflows/label-sync.yml]
@@ -40,9 +45,16 @@ on:
         description: Only log what would change
         type: boolean
         default: true
+      delete-other-labels:
+        description: Delete labels not defined in the shared or repo config
+        type: boolean
+        default: false
 permissions:
   contents: read
   issues: write
+concurrency:
+  group: label-sync-${{ github.repository }}
+  cancel-in-progress: false
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -55,6 +67,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: tinkerglass-org/.github
+          ref: ${{ github.repository == 'tinkerglass-org/.github' && github.ref || 'main' }}
           path: .shared
           sparse-checkout: labels.yml
           sparse-checkout-cone-mode: false
@@ -69,5 +82,5 @@ jobs:
       - uses: EndBug/label-sync@v2
         with:
           config-file: ${{ steps.files.outputs.list }}
-          delete-other-labels: true
+          delete-other-labels: ${{ inputs.delete-other-labels == true }}
           dry-run: ${{ inputs.dry-run == true }}

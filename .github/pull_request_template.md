@@ -1,6 +1,4 @@
-<!-- What changes and why. "Closes #123" closes the issue when this is merged. -->
-
-Closes #
+<!-- What changes and why. Link an issue with "Closes #123". -->
 
 ## Tested
 

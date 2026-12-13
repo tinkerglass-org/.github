@@ -1,6 +1,6 @@
 name: Bug report
 description: Something doesn't work as it should
-labels: [type:bug]
+labels: ["type:bug"]
 body:
   - type: textarea
     id: what
@@ -24,15 +24,15 @@ body:
       options:
         - Goggles 3
         - Goggles N3
+        - Not device-specific (web app / CLI / PC)
     validations:
       required: true
   - type: input
     id: firmware
     attributes:
       label: Goggles firmware
+      description: Leave blank if web app, CLI, or PC only.
       placeholder: "01.00.1600"
-    validations:
-      required: true
   - type: input
     id: version
     attributes:
@@ -49,7 +49,7 @@ body:
   - type: input
     id: mod
     attributes:
-      label: Which mod, if you know
+      label: Mod and version, if applicable
       placeholder: analog, osd_fonts, ...
   - type: textarea
     id: logs
