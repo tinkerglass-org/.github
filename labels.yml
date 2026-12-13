@@ -24,6 +24,9 @@
 - name: status:needs-info
   color: "fbca04"
   description: Waiting on the reporter
+- name: status:needs-changes
+  color: "d93f0b"
+  description: Waiting on PR author for fixes, rework, or rebase
 - name: status:needs-device-test
   color: "f9d0c4"
   description: Ready, needs a test on goggles
