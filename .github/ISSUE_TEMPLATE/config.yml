@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Not sure which repository?
+    url: https://github.com/tinkerglass-org/tinkerglass/issues/new/choose
+    about: Report it in tinkerglass; we move it to the right mod.
+  - name: Questions and help
+    url: https://discord.gg/gV6VNfJ3mJ
+    about: Ask on Discord.
