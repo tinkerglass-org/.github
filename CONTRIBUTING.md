@@ -35,6 +35,7 @@ README or AGENTS.md adds what is specific to it.
 |---|---|
 | `type:bug`, `type:feature`, `type:proposal`, `type:docs`, `type:chore` | what kind of issue or PR |
 | `status:needs-info` | waiting on the reporter |
+| `status:needs-changes` | waiting on PR author (fixes, rework, or rebase) |
 | `status:needs-device-test` | ready, needs a test on goggles |
 | `status:blocked` | waits on another issue, PR or upstream |
 | `hw:goggles-3`, `hw:goggles-n3` | specific to one goggles model |
