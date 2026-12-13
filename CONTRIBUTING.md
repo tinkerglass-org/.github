@@ -18,7 +18,7 @@ README or AGENTS.md adds what is specific to it.
 - **Not sure which repository?** Report it in tinkerglass; we move it.
 - **Larger changes and new mods:** open a proposal first and agree on the approach before
   writing the PR.
-- **Questions:** [Discord](https://discord.gg/gV6VNfJ3mJ), not issues.
+- **Questions:** [Discord](https://discord.gg/VDQUHDF6An), not issues.
 
 ## Pull requests
 
