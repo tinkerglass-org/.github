@@ -5,7 +5,7 @@ projects: ["tinkerglass-org/2"]
 body:
   - type: markdown
     attributes:
-      value: Mods run on the goggles and the goggles have no recovery mode. Maintainers review a mod's source before it is listed.
+      value: Mods run on the goggles and the goggles have no recovery mode. Maintainers review a mod's source before it is listed. Owner, repo and version are copied into the issue fields automatically.
   - type: input
     id: owner
     attributes:
