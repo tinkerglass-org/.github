@@ -34,6 +34,27 @@
   color: "b60205"
   description: Waits on another issue, PR or upstream
 
+# Mod reviews in tinkerglass-mods: review:ai starts the AI-assisted review (maintainers only);
+# the others are set by its workflow.
+- name: review:ai
+  color: "1d76db"
+  description: Run the AI-assisted mod review
+- name: review:checks-passed
+  color: "0e8a16"
+  description: Mod review pre-checks passed
+- name: review:checks-failed
+  color: "b60205"
+  description: Mod review pre-checks failed
+- name: review:ai-approve
+  color: "0e8a16"
+  description: AI review found nothing blocking
+- name: review:ai-changes
+  color: "fbca04"
+  description: AI review wants changes
+- name: review:ai-reject
+  color: "b60205"
+  description: AI review found malicious or brick-risk code
+
 - name: hw:goggles-3
   color: "5319e7"
   description: Specific to the DJI Goggles 3
