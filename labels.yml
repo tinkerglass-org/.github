@@ -34,11 +34,7 @@
   color: "b60205"
   description: Waits on another issue, PR or upstream
 
-# Mod reviews in tinkerglass-mods: review:ai starts the AI-assisted review (maintainers only);
-# the others are set by its workflow.
-- name: review:ai
-  color: "1d76db"
-  description: Run the AI-assisted mod review
+# Mod reviews in tinkerglass-mods: set by its workflow; the AI review starts with a maintainer's /ai-review comment.
 - name: review:checks-passed
   color: "0e8a16"
   description: Mod review pre-checks passed
