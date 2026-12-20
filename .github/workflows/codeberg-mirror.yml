@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       repo:
-        description: Only this repository (empty: all)
+        description: "Only this repository (empty: all)"
         type: string
         default: ""
 permissions:
