@@ -1,0 +1,53 @@
+# One-way mirror of every tinkerglass-org repository to Codeberg: branches and tags (removed
+# ones are pruned), labels, issues, pull requests (as issues), comments and releases.
+# scripts/codeberg-mirror.py documents what is and isn't mirrored.
+#
+# Secrets (organization or this repository):
+#   MIRROR_GITHUB_TOKEN  fine-grained PAT of an org owner, resource owner tinkerglass-org, all
+#                        repositories, read-only: Contents, Issues, Pull requests, Metadata
+#   CODEBERG_TOKEN       token of the Codeberg mirror bot (scopes write:organization,
+#                        write:repository, write:issue)
+# Variables:
+#   CODEBERG_ORG         target Codeberg organization (default: the GitHub organization's name)
+#   MIRROR_PRIVATE       "true" to also mirror private repositories (default: skipped)
+#   EXCLUDE              comma-separated repository names to skip
+name: Codeberg mirror
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  push:
+    branches: [main]
+    paths: [scripts/codeberg-mirror.py, .github/workflows/codeberg-mirror.yml]
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: Only this repository (empty: all)
+        type: string
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: codeberg-mirror
+  cancel-in-progress: false
+jobs:
+  mirror:
+    if: github.repository_owner == 'tinkerglass-org'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+      - run: python3 -m pip install --quiet requests
+      - run: |
+          python3 scripts/codeberg-mirror.py \
+            --github-org "$GITHUB_REPOSITORY_OWNER" \
+            --codeberg-org "${CODEBERG_ORG:-$GITHUB_REPOSITORY_OWNER}" \
+            ${INPUT_REPO:+--repo "$INPUT_REPO"}
+        env:
+          GITHUB_TOKEN: ${{ secrets.MIRROR_GITHUB_TOKEN }}
+          CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
+          CODEBERG_ORG: ${{ vars.CODEBERG_ORG }}
+          MIRROR_PRIVATE: ${{ vars.MIRROR_PRIVATE }}
+          EXCLUDE: ${{ vars.EXCLUDE }}
+          INPUT_REPO: ${{ inputs.repo }}
