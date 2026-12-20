@@ -41,6 +41,9 @@
 - name: review:checks-failed
   color: "b60205"
   description: Mod review pre-checks failed
+- name: review:attested
+  color: "0e8a16"
+  description: A maintainer attested the release
 - name: review:ai-approve
   color: "0e8a16"
   description: AI review found nothing blocking
