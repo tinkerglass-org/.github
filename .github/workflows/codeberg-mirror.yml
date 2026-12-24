@@ -2,12 +2,12 @@
 # ones are pruned), labels, issues, pull requests (as issues), comments and releases.
 # scripts/codeberg-mirror.py documents what is and isn't mirrored.
 #
-# Secrets (organization or this repository):
+# Secrets (mirror environment, repository, or organization):
 #   MIRROR_GITHUB_TOKEN  fine-grained PAT of an org owner, resource owner tinkerglass-org, all
 #                        repositories, read-only: Contents, Issues, Pull requests, Metadata
 #   CODEBERG_TOKEN       token of the Codeberg mirror bot (scopes write:organization,
 #                        write:repository, write:issue)
-# Variables:
+# Variables (mirror environment, repository, or organization):
 #   CODEBERG_ORG         target Codeberg organization (default: the GitHub organization's name)
 #   MIRROR_PRIVATE       "true" to also mirror private repositories (default: skipped)
 #   EXCLUDE              comma-separated repository names to skip
@@ -34,6 +34,7 @@ jobs:
     if: github.repository_owner == 'tinkerglass-org'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    environment: mirror
     steps:
       - uses: actions/checkout@v7
         with:
