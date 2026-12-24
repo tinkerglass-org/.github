@@ -11,6 +11,7 @@ variables {
       template       = { owner = "example", repository = "starter" }
     }
     "tinkerglass-kernel" = { description = "Kernel", visibility = "private", allow_auto_merge = false }
+    "tinkerglass-mods"   = { description = "Mod reviews" }
   }
 }
 
@@ -36,6 +37,33 @@ run "shared_repository_labels" {
   assert {
     condition     = contains(keys(github_issue_label.managed), "eyepiece-pc/type:bug") && contains(keys(github_issue_label.managed), "eyepiece-pc/type:docs") && contains(keys(github_issue_label.managed), "eyepiece-pc/type:feature")
     error_message = "Canonical labels must be present in repositories that had legacy aliases."
+  }
+  assert {
+    condition = alltrue(flatten([
+      for repo in keys(var.repositories) : [
+        for old, new in { "hw:goggles-2" = "hw:g2", "hw:goggles-3" = "hw:g3", "hw:goggles-n3" = "hw:n3" } :
+        contains(keys(github_issue_label.managed), "${repo}/${new}") &&
+        !contains(keys(github_issue_label.managed), "${repo}/${old}")
+      ]
+    ]))
+    error_message = "Hardware labels must use their new names in every repository."
+  }
+  assert {
+    condition = alltrue([
+      for key, label in local.mod_review_labels :
+      github_issue_label.managed["tinkerglass-mods/${key}"].name == label.name &&
+      github_issue_label.managed["tinkerglass-mods/${key}"].color == label.color &&
+      github_issue_label.managed["tinkerglass-mods/${key}"].description == label.description &&
+      alltrue([
+        for repo in keys(var.repositories) :
+        repo == "tinkerglass-mods" || !contains(keys(github_issue_label.managed), "${repo}/${key}")
+      ])
+    ])
+    error_message = "Mod review labels must exist only in tinkerglass-mods with their declared metadata."
+  }
+  assert {
+    condition     = alltrue([for repo in keys(var.repositories) : !contains(keys(github_issue_label.managed), "${repo}/mod:core")])
+    error_message = "The retired mod:core label must not be managed."
   }
   assert {
     condition     = github_repository_ruleset.reviews[".github"].rules[0].pull_request[0].required_approving_review_count == 1
@@ -71,7 +99,7 @@ run "new_repository_shared_labels" {
     }
   }
   assert {
-    condition     = length(github_issue_label.managed) == length(local.shared_labels) && contains(keys(github_issue_label.managed), "new-repository/review:attested")
+    condition     = length(github_issue_label.managed) == length(local.shared_labels) && !contains(keys(github_issue_label.managed), "new-repository/review:attested")
     error_message = "New repositories must receive the shared label catalog."
   }
 }

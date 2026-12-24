@@ -46,18 +46,26 @@ remain outside the managed preset.
 
 ### Labels
 
-OpenTofu replaces the old reusable `label-sync.yml` workflow. `opentofu/labels.tf` defines one
-catalog of names, descriptions and colors for every managed repository. Repository-local
-`.github/labels.yml` files are not read.
+OpenTofu replaces the old reusable `label-sync.yml` workflow. `opentofu/labels.tf` defines shared
+labels for every managed repository; `review:*` and `missing-release` are specific to
+`tinkerglass-mods`. Repository-local `.github/labels.yml` files are not read.
 
 The initial consolidation renamed `bug` to `type:bug`, `enhancement` to `type:feature`, and
 `documentation` to `type:docs` in place, preserving issue, pull request and discussion
 assignments. If an alias and its target both exist in a repository, stop and migrate their
 assignments separately rather than deleting either label.
 
+`opentofu/label-renames.tf` moves the existing hardware labels in state so OpenTofu renames
+them in place, preserving assignments. After applying it, remove that file and verify the
+next plan.
+
 GitHub creates default labels in new repositories. Import any existing labels before managing
 them, and reconcile organization default labels separately; OpenTofu does not remove unmanaged
 labels. Review label renames and automation that refers to their names.
+
+The one-time `opentofu/label-retirements.tf` migration deletes `mod:core` everywhere and
+mod-review labels outside `tinkerglass-mods`, including their assignments. After applying it,
+remove that file and verify the next plan.
 
 Repositories, rulesets and labels have `prevent_destroy`. Removing their declarations fails
 planning rather than deleting resources. Retiring a resource requires an explicit reviewed
